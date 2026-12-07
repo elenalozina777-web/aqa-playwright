@@ -8,6 +8,8 @@ import { defineConfig, devices } from "@playwright/test";
 import dotenv from "dotenv";
 import path from "path";
 dotenv.config({ path: path.resolve(".env") });
+
+const authFile = path.resolve("playwright/.auth/user.json");
 /**
  * @see https://playwright.dev/docs/test-configuration
  */
@@ -28,8 +30,8 @@ export default defineConfig({
     baseURL: process.env.BASE_URL,
 
     httpCredentials: {
-      username: process.env.HTTP_USERNAME|| "",
-      password: process.env.HTTP_PASSWORD|| "",
+      username: process.env.HTTP_USERNAME || "",
+      password: process.env.HTTP_PASSWORD || "",
     },
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
@@ -57,14 +59,18 @@ export default defineConfig({
       },
     },*/
 
-   
-
-     {
-      name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+    {
+      name: "setup",
+      testMatch: /.*\.setup\.js/,
     },
 
-   /* {
+    {
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"], storageState: authFile },
+      dependencies: ["setup"],
+    },
+
+    /* {
       name: "firefox",
       use: { ...devices["Desktop Firefox"] },
     },
