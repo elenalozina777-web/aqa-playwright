@@ -59,15 +59,16 @@ export default defineConfig({
       },
     },*/
 
-    {
+    /*{
       name: "setup",
       testMatch: /.*\.setup\.js/,
-    },
+    },*/
+
 
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"], storageState: authFile },
-      dependencies: ["setup"],
+     // dependencies: ["setup"],
     },
 
     /* {
