@@ -1,0 +1,28 @@
+name: Playwright Tests in Docker
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  playwright-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t playwright-tests .
+
+      - name: Run Playwright tests
+        run: |
+          docker run --rm \
+            -e CI=true \
+            -e BASE_URL="${{ secrets.BASE_URL }}" \
+            -e HTTP_USERNAME="${{ secrets.HTTP_USERNAME }}" \
+            -e HTTP_PASSWORD="${{ secrets.HTTP_PASSWORD }}" \
+            -e USER_EMAIL="${{ secrets.USER_EMAIL }}" \
+            -e USER_PASSWORD="${{ secrets.USER_PASSWORD }}" \
+            playwright-tests
