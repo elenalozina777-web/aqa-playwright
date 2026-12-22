@@ -2,6 +2,7 @@ import { test as setup, expect } from "@playwright/test";
 import { LoginPage } from "../POM/loginPage.js";
 import { RegistrationPage } from "../POM/registrationPage.js";
 import { faker } from "@faker-js/faker";
+import { mkdir } from "node:fs/promises";
 
 import path from "path";
 
@@ -31,6 +32,7 @@ setup("Authenticate user", async ({ page }) => {
   );
 
   await expect(page).toHaveURL(/\/panel\/garage/);
+  await mkdir(path.dirname(authFile), { recursive: true });
 
   await page.context().storageState({
     path: authFile,
